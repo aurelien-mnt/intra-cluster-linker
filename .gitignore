@@ -1,0 +1,13 @@
+# OS & editor files
+.DS_Store
+Thumbs.db
+*.swp
+.vscode/
+.idea/
+
+# Packaged extension artifacts
+*.zip
+*.xpi
+*.crx
+*.pem
+web-ext-artifacts/
