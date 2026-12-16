@@ -25,7 +25,13 @@ Compatible with **Firefox**, **Chrome**, **Brave**, **Edge**, and other Chromium
 
 > **Note:** Firefox removes temporary add-ons when the browser restarts. For permanent installation in standard Firefox releases, package and sign the `.zip` via [addons.mozilla.org](https://addons.mozilla.org/developers/).
 
-### Option 2: Chrome / Brave / Edge / Chromium
+### Option 2: Firefox permanent
+1. Click the latest released xpi file.
+2. Click **Continue to Installation** in the popup.
+3. Allow or not the extension to work in private windows.
+4. Click **Add**
+
+### Option 3: Chrome / Brave / Edge / Chromium
 1. Clone or download and unzip this repository.
 2. Open your browser's extensions page:
    - Chrome: `chrome://extensions`
