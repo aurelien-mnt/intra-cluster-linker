@@ -27,10 +27,11 @@ function handleHash() {
   if (!PLACE_REGEX.test(id)) return;
 
   let tries = 0;
-  const timer = setInterval(() => {
+  timer = setInterval(() => {
     if (highlightPlace(id) || ++tries >= 20) clearInterval(timer);
   }, 150);
 }
 
+let timer;
 handleHash();
 window.addEventListener("hashchange", handleHash);
