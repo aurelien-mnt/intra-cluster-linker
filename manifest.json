@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Intra Cluster Place Linker",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Turns 42 Intra profile cluster locations into clickable links that open and highlight the seat on the Clusters map.",
   "browser_specific_settings": {
     "gecko": {
