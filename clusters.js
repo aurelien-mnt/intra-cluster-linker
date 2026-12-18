@@ -1,6 +1,6 @@
 const PLACE_REGEX = /^c\d+r\d+s\d+$/i;
 
-function highlightClusterPlace(placeId) {
+function highlightPlace(placeId) {
   const matches = document.querySelectorAll(`#cluster-map #${CSS.escape(placeId)}`);
   if (!matches.length) return false;
 
