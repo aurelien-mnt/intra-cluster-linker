@@ -1,4 +1,5 @@
 const PLACE_REGEX = /^c\d+r\d+s\d+$/i;
+let timer;
 
 function highlightPlace(placeId) {
   const matches = document.querySelectorAll(`#cluster-map #${CSS.escape(placeId)}`);
@@ -32,6 +33,5 @@ function handleHash() {
   }, 150);
 }
 
-let timer;
 handleHash();
 window.addEventListener("hashchange", handleHash);
