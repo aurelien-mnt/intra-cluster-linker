@@ -22,8 +22,9 @@ function highlightPlace(placeId) {
 }
 
 function handleHash() {
+  clearInterval(timer);
   const id = decodeURIComponent(location.hash.slice(1)).trim().toLowerCase();
-  if (!id) return;
+  if (!PLACE_REGEX.test(id)) return;
 
   let tries = 0;
   const timer = setInterval(() => {
