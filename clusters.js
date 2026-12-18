@@ -1,11 +1,7 @@
 const PLACE_REGEX = /^c\d+r\d+s\d+$/i;
 
 function highlightClusterPlace(placeId) {
-  if (!placeId || !PLACE_REGEX.test(placeId.trim())) return false;
-
-  const normalizedId = placeId.trim().toLowerCase();
-  const safeId = CSS.escape(normalizedId);
-  const matches = document.querySelectorAll(`#cluster-map #${safeId}`);
+  const matches = document.querySelectorAll(`#cluster-map #${CSS.escape(placeId)}`);
   if (!matches.length) return false;
 
   document.querySelectorAll(".highlighted-place").forEach((el) => {
@@ -17,11 +13,6 @@ function highlightClusterPlace(placeId) {
     const tabLink = document.querySelector(`#main-container a[href="#${tabPane.id}"]`);
     if (tabLink) {
       tabLink.click();
-    } else {
-      document
-        .querySelectorAll("#main-container > li, .tab-content > .tab-pane")
-        .forEach((el) => el.classList.remove("active"));
-      tabPane.classList.add("active");
     }
   }
 
@@ -30,20 +21,15 @@ function highlightClusterPlace(placeId) {
   return true;
 }
 
-function handleHashTarget() {
-  const rawHash = decodeURIComponent(location.hash.replace(/^#/, "")).trim();
-  if (!rawHash) return;
+function handleHash() {
+  const id = decodeURIComponent(location.hash.slice(1)).trim().toLowerCase();
+  if (!id) return;
 
-  if (highlightClusterPlace(rawHash)) return;
-
-  let attempts = 0;
+  let tries = 0;
   const timer = setInterval(() => {
-    attempts += 1;
-    if (highlightClusterPlace(rawHash) || attempts >= 20) {
-      clearInterval(timer);
-    }
+    if (highlightPlace(id) || ++tries >= 20) clearInterval(timer);
   }, 150);
 }
 
-handleHashTarget();
-window.addEventListener("hashchange", handleHashTarget);
+handleHash();
+window.addEventListener("hashchange", handleHash);
