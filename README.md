@@ -65,3 +65,4 @@ To create a clean archive for sharing or uploading to browser add-on stores:
 
 ```bash
 zip -r intra-cluster-linker.zip manifest.json source.js clusters.js highlight.css
+```
